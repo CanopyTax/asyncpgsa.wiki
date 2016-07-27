@@ -3,4 +3,4 @@ There are two ways to use this library, the first is by establishing a pool, and
 
 # Pool
 
-# High Level PG
+# PG Singleton
