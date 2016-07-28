@@ -2,6 +2,22 @@ There are two ways to use this library, the first is by establishing a pool, and
 
 # PG Singleton
 
+## Init
+Before you can run any queries you first have to initialize the pool
+
+```python
+await pg.init(
+    host=HOST,
+    port=PORT,
+    database=DB_NAME',
+    user=USER,
+    # loop=loop,
+    password=PASS,
+    min_size=5,
+    max_size=10
+)
+```
+
 ## Query
 Query is for making read only select statements. This method will create a prepared statement for you and return
 a cursor object that will get a couple rows at a time from the database. This is great for select statements with lots of results.
