@@ -9,7 +9,7 @@ Before you can run any queries you first have to initialize the pool
 await pg.init(
     host=HOST,
     port=PORT,
-    database=DB_NAME',
+    database=DB_NAME,
     user=USER,
     # loop=loop,
     password=PASS,
