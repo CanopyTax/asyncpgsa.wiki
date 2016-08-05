@@ -180,3 +180,17 @@ Column is a 0 index value.
 async with pool.transaction as conn:
     value = await conn.fetchval(query, column=0)
 ```
+
+# Compile
+If you just want to roll you own everything and use asyncpg raw without all these wrappers, you can probably do it by just using the compile method in this repo
+
+```python
+import asyncpgsa
+
+query = sa.select('*').select_from(sa.text('mt_table'))
+query_string, params = asyncpgsa.compile_query(query)
+# Now you have the raw query string ready for asyncpg, and the ordered parameters.
+results = await asyncpg_connection.fetch(query_string, params)
+```
+
+
