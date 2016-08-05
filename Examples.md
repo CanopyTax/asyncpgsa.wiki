@@ -169,6 +169,7 @@ async with pool.transaction as conn:
     row = await conn.fetchrow(query)
 
 a = row.col_name
+```
 
 ## fetchval
 Like fetch row but also only a single column. Dont bother getting the whole row when you only need a single value
